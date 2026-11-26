@@ -3,6 +3,8 @@
 [ext_resource type="FontFile" uid="uid://3omt7ys46b5a" path="res://fonts/Born2bSportyV2.ttf" id="1_5c4dx"]
 [ext_resource type="Script" uid="uid://ctygfbccuwpcx" path="res://dialogues/components/text_box.gd" id="1_evow0"]
 [ext_resource type="Texture2D" uid="uid://1ngmru2fqr0w" path="res://sprites/ui/textbox_frame.png" id="2_qmdm6"]
+[ext_resource type="Texture2D" uid="uid://uskejf6gyax1" path="res://sprites/ui/scroll_arrow.png" id="4_m1djb"]
+[ext_resource type="Texture2D" uid="uid://mjhdggfo0v5y" path="res://sprites/ui/scroll_arrow_clicked.png" id="5_fc6kn"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ang7"]
 content_margin_left = 0.0
@@ -82,6 +84,29 @@ theme_override_font_sizes/normal_font_size = 14
 bbcode_enabled = true
 autowrap_mode = 2
 
+[node name="ScrollArrowsVBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1385078404]
+custom_minimum_size = Vector2(16, 0)
+layout_mode = 2
+
+[node name="ScrollUpButton" type="TextureButton" parent="PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer" unique_id=792667791]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+texture_normal = ExtResource("4_m1djb")
+texture_pressed = ExtResource("5_fc6kn")
+
+[node name="Spacer" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer" unique_id=2003841466]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScrollDownButton" type="TextureButton" parent="PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer" unique_id=810703583]
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+texture_normal = ExtResource("4_m1djb")
+texture_pressed = ExtResource("5_fc6kn")
+flip_v = true
+
 [node name="EndSymbolLabel" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=478610083]
 custom_minimum_size = Vector2(23, 0)
 layout_mode = 2
@@ -92,3 +117,6 @@ theme_override_fonts/font = SubResource("FontVariation_47n42")
 theme_override_font_sizes/font_size = 18
 text = "v"
 horizontal_alignment = 1
+
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer/ScrollUpButton" to="." method="_on_scroll_up_button_pressed"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer/ScrollDownButton" to="." method="_on_scroll_down_button_pressed"]

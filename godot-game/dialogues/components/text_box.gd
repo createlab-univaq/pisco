@@ -7,6 +7,8 @@ extends DialogueComponentBaseNode
 @onready var start_symbol_label: Label = $PanelContainer/MarginContainer/HBoxContainer/StartSymbolLabel
 @onready var dialogue_text_rich_text_label: RichTextLabel = $PanelContainer/MarginContainer/HBoxContainer/DialogueTextRichTextLabel
 @onready var end_symbol_label: Label = $PanelContainer/MarginContainer/HBoxContainer/EndSymbolLabel
+@onready var scroll_up_button: TextureButton = $PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer/ScrollUpButton
+@onready var scroll_down_button: TextureButton = $PanelContainer/MarginContainer/HBoxContainer/ScrollArrowsVBoxContainer/ScrollDownButton
 
 @export var char_read_rate: float = 0.05
 @export var end_symbol: String = "v"
@@ -37,6 +39,8 @@ const START_AND_END_SYMBOL_WIDTH: float = 23.0
 const MINIMUM_TOTAL_WIDTH: float = 100.0
 const DEFAULT_TOTAL_WIDTH: float = 300.0
 const MAXIMUM_TOTAL_WIDTH: float = 640.0
+const SCROLL_ARROWS_WIDTH: float = 16.0
+const SCROLL_STEP: float = 18.0
 
 var dialogue_text_queue: Array[String] = []
 var current_line: String = ''
@@ -49,6 +53,8 @@ func _ready() -> void:
 	else:
 		super._ready()
 		_on_set_dimension()
+		dialogue_text_rich_text_label.get_v_scroll_bar().visibility_changed.connect(_update_scroll_arrows)
+		_update_scroll_arrows()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
@@ -160,3 +166,15 @@ func _update_end_symbol_preview() -> void:
 			end_symbol_label.text = end_symbol
 		else:
 			end_symbol_label.text = ""
+
+
+func _on_scroll_up_button_pressed() -> void:
+	dialogue_text_rich_text_label.get_v_scroll_bar().value -= SCROLL_STEP
+
+func _on_scroll_down_button_pressed() -> void:
+	dialogue_text_rich_text_label.get_v_scroll_bar().value += SCROLL_STEP
+
+func _update_scroll_arrows() -> void:
+	var is_scrollable: bool = dialogue_text_rich_text_label.get_v_scroll_bar().visible
+	scroll_up_button.visible = is_scrollable
+	scroll_down_button.visible = is_scrollable
