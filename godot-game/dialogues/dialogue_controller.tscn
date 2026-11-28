@@ -39,21 +39,14 @@ theme_override_constants/margin_right = 50
 [node name="ImageBox" parent="MarginContainer/VBoxContainer/ImageMarginContainer" unique_id=553995390 instance=ExtResource("2_3rxmu")]
 layout_mode = 2
 
-[node name="TextInputMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1673103578]
-layout_mode = 2
-theme_override_constants/margin_left = 150
-theme_override_constants/margin_right = 150
-
-[node name="TextInput" parent="MarginContainer/VBoxContainer/TextInputMarginContainer" unique_id=1367755689 instance=ExtResource("3_2jc5g")]
+[node name="TextBoxCenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=2087145342]
 layout_mode = 2
 
-[node name="ChoicesMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=971901747]
+[node name="TextBox" parent="MarginContainer/VBoxContainer/TextBoxCenterContainer" unique_id=1589564299 instance=ExtResource("4_3rxmu")]
+custom_minimum_size = Vector2(550, 120)
 layout_mode = 2
-theme_override_constants/margin_left = 55
-theme_override_constants/margin_right = 55
-
-[node name="ChoicesBox" parent="MarginContainer/VBoxContainer/ChoicesMarginContainer" unique_id=1522304800 instance=ExtResource("2_2jc5g")]
-layout_mode = 2
+width = 550.0
+height = 120.0
 
 [node name="QuestionTextBoxCenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1300751741]
 layout_mode = 2
@@ -64,32 +57,39 @@ layout_mode = 2
 show_end_symbol = false
 width = 550.0
 
-[node name="TextBoxCenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=2087145342]
+[node name="ChoicesMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=971901747]
+layout_mode = 2
+theme_override_constants/margin_left = 55
+theme_override_constants/margin_right = 55
+
+[node name="ChoicesBox" parent="MarginContainer/VBoxContainer/ChoicesMarginContainer" unique_id=1522304800 instance=ExtResource("2_2jc5g")]
 layout_mode = 2
 
-[node name="TextBox" parent="MarginContainer/VBoxContainer/TextBoxCenterContainer" unique_id=1589564299 instance=ExtResource("4_3rxmu")]
-custom_minimum_size = Vector2(550, 120)
+[node name="TextInputMarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer" unique_id=1673103578]
 layout_mode = 2
-width = 550.0
-height = 120.0
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_right = 80
+
+[node name="TextInput" parent="MarginContainer/VBoxContainer/TextInputMarginContainer" unique_id=1367755689 instance=ExtResource("3_2jc5g")]
+layout_mode = 2
 
 [connection signal="action_performed" from="MarginContainer/VBoxContainer/ImageMarginContainer/ImageBox" to="." method="_on_image_box_action_performed"]
 [connection signal="action_shown" from="MarginContainer/VBoxContainer/ImageMarginContainer/ImageBox" to="." method="_on_image_box_action_shown"]
 [connection signal="action_started" from="MarginContainer/VBoxContainer/ImageMarginContainer/ImageBox" to="." method="_on_image_box_action_started"]
 [connection signal="action_stopped" from="MarginContainer/VBoxContainer/ImageMarginContainer/ImageBox" to="." method="_on_image_box_action_stopped"]
-[connection signal="action_performed" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_performed"]
-[connection signal="action_shown" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_shown"]
-[connection signal="action_started" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_started"]
-[connection signal="action_stopped" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_stopped"]
-[connection signal="action_performed" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_performed"]
-[connection signal="action_shown" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_shown"]
-[connection signal="action_started" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_started"]
-[connection signal="action_stopped" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_stopped"]
-[connection signal="action_performed" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_performed"]
-[connection signal="action_shown" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_shown"]
-[connection signal="action_started" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_started"]
-[connection signal="action_stopped" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_stopped"]
 [connection signal="action_performed" from="MarginContainer/VBoxContainer/TextBoxCenterContainer/TextBox" to="." method="_on_text_box_action_performed"]
 [connection signal="action_shown" from="MarginContainer/VBoxContainer/TextBoxCenterContainer/TextBox" to="." method="_on_text_box_action_shown"]
 [connection signal="action_started" from="MarginContainer/VBoxContainer/TextBoxCenterContainer/TextBox" to="." method="_on_text_box_action_started"]
 [connection signal="action_stopped" from="MarginContainer/VBoxContainer/TextBoxCenterContainer/TextBox" to="." method="_on_text_box_action_stopped"]
+[connection signal="action_performed" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_performed"]
+[connection signal="action_shown" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_shown"]
+[connection signal="action_started" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_started"]
+[connection signal="action_stopped" from="MarginContainer/VBoxContainer/QuestionTextBoxCenterContainer/QuestionTextBox" to="." method="_on_question_text_box_action_stopped"]
+[connection signal="action_performed" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_performed"]
+[connection signal="action_shown" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_shown"]
+[connection signal="action_started" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_started"]
+[connection signal="action_stopped" from="MarginContainer/VBoxContainer/ChoicesMarginContainer/ChoicesBox" to="." method="_on_choices_box_action_stopped"]
+[connection signal="action_performed" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_performed"]
+[connection signal="action_shown" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_shown"]
+[connection signal="action_started" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_started"]
+[connection signal="action_stopped" from="MarginContainer/VBoxContainer/TextInputMarginContainer/TextInput" to="." method="_on_text_input_action_stopped"]
