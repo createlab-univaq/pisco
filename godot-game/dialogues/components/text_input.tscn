@@ -2,9 +2,25 @@
 
 [ext_resource type="FontFile" uid="uid://3omt7ys46b5a" path="res://fonts/Born2bSportyV2.ttf" id="1_uc2i2"]
 [ext_resource type="Script" uid="uid://d012cn1p0jpvw" path="res://dialogues/components/text_input.gd" id="2_mjaef"]
+[ext_resource type="Texture2D" uid="uid://cgbha7atgr4n8" path="res://sprites/ui/input_baloon.png" id="3_nru0f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u7o2k"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 14.0
+texture = ExtResource("3_nru0f")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 22.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_nru0f"]
 
 [node name="TextInput" type="Control" unique_id=1367755689]
-custom_minimum_size = Vector2(300, 40)
+custom_minimum_size = Vector2(300, 48)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,7 +32,7 @@ script = ExtResource("2_mjaef")
 metadata/_edit_use_anchors_ = true
 
 [node name="LineEdit" type="LineEdit" parent="." unique_id=2108649127]
-custom_minimum_size = Vector2(300, 40)
+custom_minimum_size = Vector2(300, 48)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,8 +40,13 @@ anchor_bottom = 1.0
 offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.501406, 0.50140685, 0.5014061, 0.6)
 theme_override_fonts/font = ExtResource("1_uc2i2")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxTexture_u7o2k")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_nru0f")
+placeholder_text = "Scrivi qui la tua risposta"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="text_submitted" from="LineEdit" to="." method="_on_line_edit_text_submitted"]
