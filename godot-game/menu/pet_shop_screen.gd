@@ -5,10 +5,11 @@ signal pet_bought
 
 var game_state_service = GameStateService
 
-@onready var buy_button: Button = $BuyInterfaceControl/BuyButton
-@onready var coin_label: Label = $BuyInterfaceControl/CoinLabel
-@onready var buy_interface_control: Control = $BuyInterfaceControl
-@onready var everything_bought_control: Control = $EverythingBoughtControl
+@onready var buy_button: Button = %BuyButton
+@onready var coin_label: Label = %CoinLabel
+@onready var buy_interface_control: Control = %BuyInterfaceControl
+@onready var everything_bought_control: Control = %EverythingBoughtControl
+@onready var hint_label: Label = %HintLabel
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Check if the node is actually visible first, so we don't process unnecessarily
@@ -36,8 +37,13 @@ func _on_visibility_changed() -> void:
 			var owned_coins: int = 0
 			if game_state_service.is_experiment_completed():
 				owned_coins = 50
-			coin_label.text = "Monete disponibili: %s/50" % [str(owned_coins)]
+			coin_label.text = str(owned_coins)
 			buy_button.disabled = not game_state_service.is_experiment_completed()
+			hint_label.visible = buy_button.disabled
 		else:
 			buy_interface_control.hide()
 			everything_bought_control.show()
+
+
+func _on_close_button_pressed() -> void:
+	hide()

@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://clqtj5oxcs0h3"]
 
 [ext_resource type="Script" uid="uid://ogrf3mlvify2" path="res://menu/pet_shop_screen.gd" id="1_dkkgf"]
+[ext_resource type="Theme" uid="uid://bo8elq47q8b1o" path="res://ui/game_theme.tres" id="1_jkgm3"]
 [ext_resource type="PackedScene" uid="uid://cx3fcr5f64l60" path="res://menu/pet_preview.tscn" id="2_dkkgf"]
+[ext_resource type="Texture2D" uid="uid://diode5hgvd1f7" path="res://sprites/ui/coin.png" id="3_wsxcg"]
 
 [node name="PetShopScreen" type="Control" unique_id=486196416]
 layout_mode = 3
@@ -10,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("1_jkgm3")
 script = ExtResource("1_dkkgf")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=657502564]
@@ -19,38 +22,102 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+color = Color(0, 0, 0, 0.5882353)
 
-[node name="BuyInterfaceControl" type="Control" parent="." unique_id=283646792]
+[node name="ShopPanel" type="PanelContainer" parent="." unique_id=1617338401]
+custom_minimum_size = Vector2(400, 340)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 200.0
+offset_bottom = 170.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="BuyInterfaceControl" type="VBoxContainer" parent="ShopPanel" unique_id=1134163209]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="PetPreview" parent="BuyInterfaceControl" unique_id=1862204275 instance=ExtResource("2_dkkgf")]
-position = Vector2(324, 292)
+[node name="HBoxContainer" type="HBoxContainer" parent="ShopPanel/BuyInterfaceControl" unique_id=2085893148]
+layout_mode = 2
 
-[node name="BuyButton" type="Button" parent="BuyInterfaceControl" unique_id=855891604]
-layout_mode = 0
-offset_left = 260.0
-offset_top = 331.0
-offset_right = 388.0
-offset_bottom = 400.0
-text = "Buy"
+[node name="TitleLabel" type="Label" parent="ShopPanel/BuyInterfaceControl/HBoxContainer" unique_id=1762625288]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "NEGOZIO"
 
-[node name="CoinLabel" type="Label" parent="BuyInterfaceControl" unique_id=1437749479]
-layout_mode = 0
-offset_left = 233.0
-offset_top = 415.0
-offset_right = 419.0
-offset_bottom = 438.0
+[node name="HeaderSpacer" type="Control" parent="ShopPanel/BuyInterfaceControl/HBoxContainer" unique_id=692512371]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CoinIcon" type="TextureRect" parent="ShopPanel/BuyInterfaceControl/HBoxContainer" unique_id=1490145153]
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("3_wsxcg")
+
+[node name="CoinLabel" type="Label" parent="ShopPanel/BuyInterfaceControl/HBoxContainer" unique_id=1437749479]
+unique_name_in_owner = true
+layout_mode = 2
 text = "Monete disponibili: 0/50"
+horizontal_alignment = 1
 
-[node name="EverythingBoughtControl" type="Control" parent="." unique_id=1899768794]
+[node name="CloseButton" type="Button" parent="ShopPanel/BuyInterfaceControl/HBoxContainer" unique_id=1118984394]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+focus_mode = 0
+text = "X"
+
+[node name="PetSlot" type="Control" parent="ShopPanel/BuyInterfaceControl" unique_id=1158398589]
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PetPreview" parent="ShopPanel/BuyInterfaceControl/PetSlot" unique_id=1862204275 instance=ExtResource("2_dkkgf")]
+position = Vector2(96, 174)
+scale = Vector2(6, 6)
+
+[node name="NameLabel" type="Label" parent="ShopPanel/BuyInterfaceControl" unique_id=1908406538]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Boba il gatto"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="ShopPanel/BuyInterfaceControl" unique_id=456163977]
+layout_mode = 2
+text = "Ti segue per tutta la casa!
+"
+horizontal_alignment = 1
+
+[node name="BuyButton" type="Button" parent="ShopPanel/BuyInterfaceControl" unique_id=855891604]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Compra · 50"
+icon = ExtResource("3_wsxcg")
+
+[node name="HintLabel" type="Label" parent="ShopPanel/BuyInterfaceControl" unique_id=1059821259]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Completa il percorso per avere monete"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EverythingBoughtControl" type="Control" parent="ShopPanel" unique_id=1899768794]
+unique_name_in_owner = true
 visible = false
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="CenterContainer" type="CenterContainer" parent="ShopPanel/EverythingBoughtControl" unique_id=1425602284]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,18 +126,10 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="CenterContainer" type="CenterContainer" parent="EverythingBoughtControl" unique_id=1425602284]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_use_anchors_ = true
-
-[node name="Label" type="Label" parent="EverythingBoughtControl/CenterContainer" unique_id=995396924]
+[node name="Label" type="Label" parent="ShopPanel/EverythingBoughtControl/CenterContainer" unique_id=995396924]
 layout_mode = 2
 text = "Hai comprato tutti i pet!"
 
 [connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
-[connection signal="pressed" from="BuyInterfaceControl/BuyButton" to="." method="_on_buy_button_pressed"]
+[connection signal="pressed" from="ShopPanel/BuyInterfaceControl/HBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="ShopPanel/BuyInterfaceControl/BuyButton" to="." method="_on_buy_button_pressed"]
