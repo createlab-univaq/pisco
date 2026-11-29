@@ -1,0 +1,23 @@
+[gd_resource type="Theme" format=3 uid="uid://bo8elq47q8b1o"]
+
+[ext_resource type="Texture2D" uid="uid://1ngmru2fqr0w" path="res://sprites/ui/textbox_frame.png" id="1_jmxjo"]
+[ext_resource type="FontFile" uid="uid://3omt7ys46b5a" path="res://fonts/Born2bSportyV2.ttf" id="2_ioovb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fah2i"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+texture = ExtResource("1_jmxjo")
+texture_margin_left = 12.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 12.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[resource]
+default_font = ExtResource("2_ioovb")
+default_font_size = 16
+Label/colors/font_color = Color(0.23137255, 0.14117648, 0.078431375, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_fah2i")
